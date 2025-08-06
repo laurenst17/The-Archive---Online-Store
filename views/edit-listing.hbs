@@ -1,0 +1,25 @@
+<h2>Edit Listing</h2>
+
+<form action="/listing/edit/{{listing._id}}" method="POST" enctype="multipart/form-data">
+  <label>Title:</label><br>
+  <input type="text" name="title" value="{{listing.title}}" required><br><br>
+
+  <label>Price Estimate:</label><br>
+  <input type="number" name="priceEstimate" value="{{listing.priceEstimate}}" required><br><br>
+
+  <label>Category:</label><br>
+  <select name="category">
+    <option value="handbags" {{#if (eq listing.category "handbags")}}selected{{/if}}>Handbags</option>
+    <option value="dresses" {{#if (eq listing.category "dresses")}}selected{{/if}}>Dresses</option>
+    <option value="pants" {{#if (eq listing.category "pants")}}selected{{/if}}>Pants</option>
+    <option value="tshirts" {{#if (eq listing.category "tshirts")}}selected{{/if}}>T-Shirts</option>
+  </select><br><br>
+
+  <label>Description:</label><br>
+  <textarea name="description">{{listing.description}}</textarea><br><br>
+
+  <label>Upload New Image (optional):</label><br>
+  <input type="file" name="imageFile" accept=".png,.jpg,.jpeg"><br><br>
+
+  <button type="submit">Update Listing</button>
+</form>

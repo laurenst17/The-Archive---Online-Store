@@ -1,0 +1,68 @@
+<form id="listingForm" action="/listing/new" method="POST" enctype="multipart/form-data" style="max-width: 500px; margin-top: 2rem;">
+  <div style="margin-bottom: 1rem;">
+    <label for="title" style="font-weight: bold;">Title:</label><br />
+    <input id="title" name="title" required style="width: 100%; padding: 8px;" />
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <label for="imageFile" style="font-weight: bold;">Upload Image (PNG/JPG):</label><br />
+    <input id="imageFile" name="imageFile" type="file" accept=".png,.jpg,.jpeg" required />
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <label for="priceEstimate" style="font-weight: bold;">Estimated Price ($):</label><br />
+    <input id="priceEstimate" name="priceEstimate" type="number" min="0" step="0.01" required style="width: 100%; padding: 8px;" />
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <label for="description" style="font-weight: bold;">Description:</label><br />
+    <textarea id="description" name="description" rows="4" style="width: 100%; padding: 8px;"></textarea>
+  </div>
+
+  <div style="margin-bottom: 1rem;">
+    <label for="category" style="font-weight: bold;">Category:</label><br />
+    <select id="category" name="category" required style="width: 100%; padding: 8px;">
+      <option value="">Select Category</option>
+      <option value="tshirts">T-Shirts</option>
+      <option value="pants">Pants</option>
+      <option value="dresses">Dresses</option>
+      <option value="handbags">Handbags</option>
+    </select>
+  </div>
+
+  <button type="submit" style="padding: 10px 20px; background-color: black; color: white; border: none; border-radius: 5px;">
+    Submit Listing
+  </button>
+</form>
+
+<script>
+  document.getElementById('listingForm').addEventListener('submit', function (e) {
+    const title = document.getElementById('title').value.trim();
+    const price = parseFloat(document.getElementById('priceEstimate').value);
+    const image = document.getElementById('imageFile').value;
+    const category = document.getElementById('category').value;
+
+    let errors = [];
+
+    if (title.length < 3) {
+      errors.push("Title must be at least 3 characters long.");
+    }
+
+    if (isNaN(price) || price <= 0) {
+      errors.push("Estimated price must be a positive number.");
+    }
+
+    if (!image.match(/\.(jpg|jpeg|png)$/i)) {
+      errors.push("Please upload a valid image (PNG or JPG).");
+    }
+
+    if (!category) {
+      errors.push("Please select a category.");
+    }
+
+    if (errors.length > 0) {
+      e.preventDefault();
+      alert(errors.join('\n'));
+    }
+  });
+</script>
